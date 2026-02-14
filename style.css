@@ -1,0 +1,128 @@
+:root{
+  --bg1:#ffd6e5;
+  --bg2:#ff9bb8;
+  --accent:#ff3b7a;
+  --accent2:#ff7fb0;
+  --card:#ffffffdd;
+  --ink:#5a1438
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial
+}
+
+body{
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow:hidden
+}
+
+.card{
+  width:980px;
+  max-width:100%;
+  min-height:560px;
+  background:var(--card);
+  border-radius:24px;
+  box-shadow:0 18px 50px rgba(0,0,0,.14);
+  display:flex;
+  gap:24px;
+  overflow:hidden;
+  position:relative;
+  padding:30px
+}
+
+.left{flex:1;padding:26px 30px}
+.right{flex:1;display:flex;align-items:center;justify-content:center}
+
+h1{margin:0 0 8px;font-size:30px;color:var(--ink)}
+.subtitle{color:#7a2a52;margin-bottom:18px}
+
+.question{
+  font-size:22px;
+  line-height:1.4;
+  padding:18px;
+  border-radius:14px;
+  color:#6a1d45
+}
+
+.btns{position:relative;height:140px;margin-top:28px}
+
+.btn{
+  padding:16px 32px;
+  border-radius:999px;
+  border:0;
+  font-weight:800;
+  cursor:pointer
+}
+
+.yes{
+  background:linear-gradient(90deg,var(--accent2),var(--accent));
+  color:white
+}
+
+.no{
+  background:transparent;
+  border:3px dashed #ff9bb8;
+  color:#7a2a52;
+  font-weight:900;
+  position:absolute
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(255,245,248,0.96);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s ease;
+  text-align:center;
+  padding:20px
+}
+
+.overlay.show{
+  opacity:1;
+  pointer-events:auto
+}
+
+.love-title{
+  font-size:26px;
+  font-weight:900;
+  color:#6a0f3c;
+  margin-bottom:10px
+}
+
+.love-sub{
+  color:#7a2a52;
+  margin-bottom:12px
+}
+
+.letter{
+  max-width:520px;
+  font-size:18px;
+  line-height:1.6;
+  color:#5a1438;
+  white-space:pre-line;
+  margin:18px 0
+}
+
+.replay{
+  margin-top:8px;
+  padding:12px 26px;
+  border-radius:999px;
+  border:0;
+  font-weight:800;
+  background:#ff7fb0;
+  color:white;
+  cursor:pointer
+}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lawrence Darling 💘</title>
+  <style>
+    :root{--bg1:#ffd6e5;--bg2:#ff9bb8;--accent:#ff3b7a;--accent2:#ff7fb0;--card:#ffffffdd;--ink:#5a1438}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:radial-gradient(900px 500px at 10% 10%, #fff3f8 0%, transparent 30%),radial-gradient(800px 500px at 90% 20%, #ffe7f0 0%, transparent 30%),linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+    .sparkle{position:absolute;width:6px;height:6px;background:white;border-radius:50%;opacity:.7;animation:spark 6s linear infinite}
+    @keyframes spark{0%{transform:translateY(40vh) scale(.6);opacity:0}10%{opacity:.8}100%{transform:translateY(-60vh) scale(1.2);opacity:0}}
+    .card{width:980px;max-width:100%;min-height:560px;background:var(--card);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.14);display:flex;gap:24px;overflow:hidden;position:relative;padding:30px}
+    .left{flex:1;padding:26px 30px}
+    h1{margin:0 0 8px;font-size:30px;color:var(--ink)}
+    .subtitle{color:#7a2a52;margin-bottom:18px}
+    .question{font-size:22px;line-height:1.4;background:linear-gradient(90deg,#fff,#fff0);padding:18px;border-radius:14px;display:inline-block;color:#6a1d45}
+    .btns{position:relative;height:140px;margin-top:28px}
+    .btn{padding:16px 32px;border-radius:999px;border:0;font-weight:800;cursor:pointer;letter-spacing:.4px}
+    .yes{background:linear-gradient(90deg,var(--accent2),var(--accent));color:white;box-shadow:0 10px 24px rgba(255,59,122,.25)}
+    .no{background:transparent;border:3px dashed #ff9bb8;color:#7a2a52;font-weight:900;position:absolute;border-radius:999px}
+    .right{flex:1;display:flex;align-items:center;justify-content:center}
+    .teaser{width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffe1ec);display:flex;align-items:center;justify-content:center}
+    .teaser span{font-size:96px;animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    .overlay{position:absolute;inset:0;background:rgba(255,245,248,0.96);display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .6s ease;text-align:center;padding:20px}
+    .overlay.show{opacity:1;pointer-events:auto}
+    .love-title{font-size:26px;font-weight:900;color:#6a0f3c;margin-bottom:10px}
+    .love-sub{color:#7a2a52;margin-bottom:12px}
+    .letter{max-width:520px;font-size:18px;line-height:1.6;color:#5a1438;opacity:0;white-space:pre-line;margin-bottom:18px}
+    .letter.show{opacity:1}
+    .replay{margin-top:8px;padding:12px 26px;border-radius:999px;border:0;font-weight:800;background:#ff7fb0;color:white;cursor:pointer}
+    .hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .heart{position:absolute;width:24px;height:24px;opacity:0}
+    .heart::before,.heart::after{content:'';position:absolute;width:14px;height:22px;background:var(--accent);border-radius:12px 12px 0 0;transform:rotate(-45deg);top:0;left:5px}
+    .heart::after{transform:rotate(45deg);left:0}
+    @keyframes floatUp{0%{transform:translateY(40px) scale(.6);opacity:0}10%{opacity:1}100%{transform:translateY(-520px) scale(1.2);opacity:0}}
+    .cartoon{display:inline-block}
+    .face{width:240px;height:240px;border-radius:50%;background:#fff;border:6px solid #ffd9e6;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 10px 36px rgba(0,0,0,.1)}
+    .eye{width:18px;height:18px;border-radius:50%;background:#4b1036;position:absolute;left:82px;top:92px}
+    .eye.r{left:142px}
+    .blush{position:absolute;left:66px;top:134px;width:44px;height:22px;border-radius:20px;background:linear-gradient(90deg,#ffd0df,#ffc8e0)}
+    .blush.r{left:auto;right:66px}
+    .hands{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);display:flex;gap:18px}
+    .hand{width:58px;height:58px;border-radius:28px;background:#ffdbe6;border:4px solid #ffd0df;transform:translateY(44px);transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+    .covered .hand{transform:translateY(0)}
+    .tears{position:absolute;top:110px;left:50%;transform:translateX(-50%);width:100%;pointer-events:none}
+    .tear{position:absolute;width:10px;height:18px;background:#9fd7ff;border-radius:6px 6px 10px 10px;opacity:0}
+    .bounce{animation:bounce 1s infinite}
+    @keyframes bounce{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+    @media(max-width:860px){.card{flex-direction:column}.right{display:none}}
+  </style>
+</head>
+<body>
+  <div id="sparkles"></div>
+
+  <div class="card" role="main" aria-labelledby="q">
+    <div class="left">
+      <h1 id="q">A tiny confession… 💗</h1>
+      <div class="subtitle">Handcrafted with a little mischief and a lot of love</div>
+      <p class="question">Since you've not asked me, <strong>Lawrence darling</strong> — will you be my Valentine?</p>
+      <div class="btns">
+        <button id="yesBtn" class="btn yes">Yes, absolutely 💘</button>
+        <button id="noBtn" class="btn no">No</button>
+      </div>
+      <div class="footer-note">(The “No” button is shy. Very shy.)</div>
+    </div>
+
+    <div class="right">
+      <div class="teaser"><span>💞</span></div>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="hearts" id="hearts"></div>
+      <div class="love-title">LAWRENCE SAID YES 💖</div>
+      <div class="love-sub">Somewhere between a heartbeat and a smile… love happened ✨</div>
+      <a class="replay" id="playSong" href="https://open.spotify.com/embed/track/2MMPFg8ByXOggTWrqSsTBv" target="_blank" rel="noopener">🎵 Play our song — In too deep</a>
+      <div class="letter" id="letter"></div>
+      <button class="replay" id="replay">Replay our moment 🔁</button>
+      <div class="cartoon" id="cartoon">
+        <div class="face" id="face">
+          <div class="eye"></div>
+          <div class="eye r"></div>
+          <div class="blush"></div>
+          <div class="blush r"></div>
+          <div class="hands" id="hands">
+            <div class="hand left"></div>
+            <div class="hand right"></div>
+          </div>
+          <div class="tears" id="tears">
+            <div class="tear" style="left:42%"></div>
+            <div class="tear" style="left:58%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // sparkles
+    const sp = document.getElementById('sparkles');
+    for(let i=0;i<28;i++){
+      const s=document.createElement('div');
+      s.className='sparkle';
+      s.style.left=Math.random()*100+'%';
+      s.style.animationDelay=(Math.random()*6)+'s';
+      s.style.animationDuration=(6+Math.random()*6)+'s';
+      sp.appendChild(s);
+    }
+
+    // Instrumental background (royalty‑free, Whitney‑style emotional arc)
+    const music = new Audio('https://cdn.pixabay.com/download/audio/2023/03/09/audio_4a2e4c6a69.mp3?filename=emotional-piano-love-story-141857.mp3');
+    music.loop = true;
+    music.volume = 0.4;
+
+    const noBtn=document.getElementById('noBtn');
+    const yesBtn=document.getElementById('yesBtn');
+    const btnsArea=document.querySelector('.btns');
+    const overlay=document.getElementById('overlay');
+
+    function rand(min,max){return Math.floor(Math.random()*(max-min)+min)}
+    function moveNo(){
+      const area=btnsArea.getBoundingClientRect();
+      const bW=noBtn.offsetWidth,bH=noBtn.offsetHeight;
+      const x=rand(-40, area.width-bW+40);
+      const y=rand(-20, area.height-bH+20);
+      noBtn.style.left=x+'px';
+      noBtn.style.top=y+'px';
+    }
+
+    let dodge=setInterval(moveNo,260);
+    document.addEventListener('mousemove',e=>{
+      const r=noBtn.getBoundingClientRect();
+      const d=Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2));
+      if(d<150) moveNo();
+    });
+    ['mousedown','click','touchstart'].forEach(ev=>
+      noBtn.addEventListener(ev,e=>{e.preventDefault();moveNo();})
+    );
+
+    yesBtn.addEventListener('click', async ()=>{
+      clearInterval(dodge);
+      overlay.classList.add('show');
+      music.play().catch(()=>{});
+
+      const face=document.getElementById('face');
+      const tears=document.querySelectorAll('.tear');
+      const letter=document.getElementById('letter');
+
+      const text=`Lawrence darling,\n\nI didn’t wait for the question —\nI followed the feeling.\n\nThis is me choosing you,\nwith a full heart and a soft smile.\n\nHappy Valentine’s Day 💖`;
+
+      await new Promise(r=>setTimeout(r,200));
+      face.classList.add('covered','bounce');
+
+      tears.forEach((t,i)=>{
+        setTimeout(()=>{
+          t.style.opacity='1';
+          t.animate([
+            {transform:'translateY(0)',opacity:1},
+            {transform:'translateY(42px)',opacity:0}
+          ],{duration:1200});
+        },420+i*180);
+      });
+
+      spawnHearts(60);
+
+      let i=0;
+      letter.textContent='';
+      letter.classList.add('show');
+      const typer=setInterval(()=>{
+        letter.textContent+=text[i++]||'';
+        if(i>text.length) clearInterval(typer);
+      },45);
+
+      let extra=0;
+      const more=setInterval(()=>{
+        spawnHearts(8);
+        if(++extra>10) clearInterval(more);
+      },600);
+    });
+
+    const replayBtn = document.getElementById('replay');
+    const playSongBtn = document.getElementById('playSong');
+
+    function resetExperience(){
+      // stop music
+      try{ music.pause(); music.currentTime = 0; }catch(e){}
+
+      // hide overlay
+      overlay.classList.remove('show');
+
+      // reset letter
+      const letter=document.getElementById('letter');
+      letter.textContent='';
+      letter.classList.remove('show');
+
+      // reset cartoon
+      const face=document.getElementById('face');
+      face.classList.remove('covered','bounce');
+
+      // remove remaining hearts
+      const hearts=document.getElementById('hearts');
+      hearts.innerHTML='';
+
+      // restart NO button chaos
+      dodge=setInterval(moveNo,260);
+      moveNo();
+    }
+
+    replayBtn.addEventListener('click', resetExperience);
+
+    // subtle emphasis when showing the Whitney song button
+    if(playSongBtn){
+      playSongBtn.addEventListener('mouseenter',()=>{
+        playSongBtn.style.transform='scale(1.05)';
+      });
+      playSongBtn.addEventListener('mouseleave',()=>{
+        playSongBtn.style.transform='scale(1)';
+      });
+    }
+
+    function spawnHearts(n){
+      const c=document.getElementById('hearts');
+      for(let i=0;i<n;i++){
+        const h=document.createElement('div');
+        h.className='heart';
+        const size=rand(16,38);
+        h.style.width=size+'px';
+        h.style.height=size+'px';
+        h.style.left=rand(4,96)+'%';
+        h.style.bottom='-50px';
+        const dur=rand(2800,5600),delay=rand(0,900);
+        h.style.animation=`floatUp ${dur}ms linear ${delay}ms forwards`;
+        c.appendChild(h);
+        setTimeout(()=>h.remove(),dur+delay+400);
+      }
+    }
+
+    moveNo();
+    window.addEventListener('resize',moveNo);
+  </script>
+</body>
+</html>
